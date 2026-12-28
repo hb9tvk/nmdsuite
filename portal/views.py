@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods
 from core.models import Contest, Participant, ParticipantPicture, QsoEntry
 from core.picker import map_picker_context
 from core.roles import is_editor
+from core.season import next_contest_date
 from registration.services import cancel_participation
 
 from . import qso_service, report_service, station_service, submit_service
@@ -85,6 +86,7 @@ def dashboard(request):
             "participant": participant,
             "registration_open": contest is not None and contest.state == Contest.State.REGISTRATION_OPEN,
             "participant_list_available": _participant_list_available(contest),
+            "next_contest_date": next_contest_date(contest),
         },
     )
 

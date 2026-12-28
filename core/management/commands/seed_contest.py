@@ -6,19 +6,12 @@ Usage::
 """
 from __future__ import annotations
 
-import calendar
-from datetime import date, datetime, time, timezone
+from datetime import datetime, time, timezone
 
 from django.core.management.base import BaseCommand, CommandError
 
 from core.models import Contest
-
-
-def third_sunday_of_july(year: int) -> date:
-    """Return the date of the 3rd Sunday in July for ``year``."""
-    cal = calendar.Calendar(firstweekday=calendar.MONDAY)
-    sundays = [d for d in cal.itermonthdates(year, 7) if d.month == 7 and d.weekday() == 6]
-    return sundays[2]
+from core.season import third_sunday_of_july
 
 
 class Command(BaseCommand):

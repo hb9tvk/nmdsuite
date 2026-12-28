@@ -3,6 +3,7 @@
 {% block title %}{% trans "Portal" %} — NMD{% endblock %}
 
 {% block content %}
+    {% blocktrans asvar next_contest_msg with year=next_contest_date.year date=next_contest_date %}The next NMD takes place on {{ date }}. Registration will be possible from January {{ year }}.{% endblocktrans %}
     <h1>{% blocktrans with callsign=user.username %}Portal — {{ callsign }}{% endblocktrans %}</h1>
 
     {% if not contest %}
@@ -16,6 +17,8 @@
         </p>
         {% if registration_open %}
             <p><a href="{% url 'registration:index' %}">{% trans "Register now" %}</a></p>
+        {% elif next_contest_date %}
+            <p>{{ next_contest_msg }}</p>
         {% else %}
             <p>{% trans "Registration is closed." %}</p>
         {% endif %}
@@ -26,6 +29,9 @@
                 Registered for NMD {{ year }} on {{ date }}.
             {% endblocktrans %}
         </p>
+        {% if next_contest_date %}
+            <p>{{ next_contest_msg }}</p>
+        {% endif %}
 
         {% if participant.submitted_at %}
             <div class="banner banner-info">

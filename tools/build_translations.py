@@ -1121,6 +1121,11 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "\n                Non sei iscritto al NMD %(year)s.\n            ",
     ),
     "Register now": ("Jetzt anmelden", "S'inscrire maintenant", "Iscriviti ora"),
+    "The next NMD takes place on %(date)s. Registration will be possible from January %(year)s.": (
+        "Der nächste NMD findet am %(date)s statt. Eine Anmeldung ist ab Januar %(year)s möglich.",
+        "Le prochain NMD aura lieu le %(date)s. L'inscription sera possible à partir de janvier %(year)s.",
+        "Il prossimo NMD si terrà il %(date)s. L'iscrizione sarà possibile da gennaio %(year)s.",
+    ),
     "Registration is closed.": ("Anmeldung ist geschlossen.", "L'inscription est fermée.", "L'iscrizione è chiusa."),
     "\n                Registered for NMD %(year)s on %(date)s.\n            ": (
         "\n                Angemeldet für NMD %(year)s am %(date)s.\n            ",
