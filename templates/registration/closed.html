@@ -13,5 +13,6 @@
             {% endblocktrans %}
         </p>
         <p>{% trans "Already registered participants can still update their data via the participant portal." %}</p>
+        <p>{% blocktrans with next_year=contest.year|add:1 %}Registration for NMD {{ next_year }} will be possible again from January {{ next_year }}.{% endblocktrans %}</p>
     {% endif %}
 {% endblock %}
