@@ -211,8 +211,7 @@ def revert_state(request):
 @_staff_required
 @require_http_methods(["POST"])
 def setup_new_contest(request):
-    """Archive current contest(s), deactivate non-staff accounts, create a new
-    Contest row. POST-only; year comes from the form."""
+    """Archive current contest(s) and create a new Contest row. POST-only; year comes from the form."""
     raw_year = (request.POST.get("year") or "").strip()
     try:
         year = int(raw_year)
@@ -226,7 +225,7 @@ def setup_new_contest(request):
         return redirect("admin_module:index")
     messages.success(
         request,
-        _("Archived previous contests and deactivated participant accounts. NMD %(y)d seeded.") % {"y": contest.year},
+        _("Archived previous contests. NMD %(y)d seeded.") % {"y": contest.year},
     )
     return redirect("admin_module:index")
 

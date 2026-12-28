@@ -19,6 +19,7 @@ from django.views.decorators.http import require_http_methods
 from core.models import Contest, Participant, ParticipantPicture, QsoEntry
 from core.picker import map_picker_context
 from core.roles import is_editor
+from core.season import next_contest_date
 from registration.services import cancel_participation
 
 from . import qso_service, report_service, station_service, submit_service
@@ -85,6 +86,7 @@ def dashboard(request):
             "participant": participant,
             "registration_open": contest is not None and contest.state == Contest.State.REGISTRATION_OPEN,
             "participant_list_available": _participant_list_available(contest),
+            "next_contest_date": next_contest_date(contest),
         },
     )
 
@@ -482,6 +484,10 @@ def ranking_map(request):
         messages.info(request, _("The ranking map will be available once the results are published."))
         return redirect("portal:dashboard")
 
+    return ranking_map_response(contest)
+
+
+def ranking_map_response(contest: Contest) -> HttpResponse:
     from public.ranking_map_pdf import build_ranking_map_pdf
 
     blob = build_ranking_map_pdf(contest)
@@ -506,6 +512,10 @@ def ranking_pdf(request):
         messages.info(request, _("The ranking will be available once the results are published."))
         return redirect("portal:dashboard")
 
+    return ranking_pdf_response(contest)
+
+
+def ranking_pdf_response(contest: Contest) -> HttpResponse:
     from public.ranking_pdf import build_ranking_pdf
 
     blob = build_ranking_pdf(contest)
@@ -537,11 +547,15 @@ def adif_download(request):
         )
         return redirect("portal:dashboard")
 
+    return adif_response(participant)
+
+
+def adif_response(participant: Participant) -> HttpResponse:
     from core.adif_export import build_participant_adif
 
     text = build_participant_adif(participant)
     safe_call = participant.callsign.replace("/", "-")
-    filename = f"nmd-{contest.year}-{safe_call}.adi"
+    filename = f"nmd-{participant.contest_id}-{safe_call}.adi"
     response = HttpResponse(text, content_type="text/plain; charset=utf-8")
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
     return response
@@ -564,7 +578,11 @@ def scoring(request):
         messages.info(request, _("You are not registered for the current contest."))
         return redirect("portal:dashboard")
 
-    published = contest is not None and contest.results_published_at is not None
+    return render(request, "portal/scoring.html", scoring_context(participant, contest))
+
+
+def scoring_context(participant: Participant, contest: Contest) -> dict:
+    published = _results_published(contest)
 
     rows: list[dict] = []
     breakdown = None
@@ -575,17 +593,13 @@ def scoring(request):
         breakdown = participant_breakdown(participant)
         rows = scored_rows(participant, contest)
 
-    return render(
-        request,
-        "portal/scoring.html",
-        {
-            "contest": contest,
-            "participant": participant,
-            "published": published,
-            "breakdown": breakdown,
-            "rows": rows,
-        },
-    )
+    return {
+        "contest": contest,
+        "participant": participant,
+        "published": published,
+        "breakdown": breakdown,
+        "rows": rows,
+    }
 
 
 # --- report + pictures (F3) ------------------------------------------------------------------
@@ -674,6 +688,10 @@ def report_picture_image(request, idx: int):
     participant = _active_participation(request.user, contest)
     if participant is None:
         raise Http404
+    return picture_response(participant, idx)
+
+
+def picture_response(participant: Participant, idx: int) -> HttpResponse:
     picture = get_object_or_404(
         ParticipantPicture, participant=participant, idx=idx,
     )

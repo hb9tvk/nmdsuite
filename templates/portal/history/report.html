@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Report and Pictures" %} — NMD {{ contest.year }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'portal:history' year=contest.year %}">← {% blocktrans with year=contest.year %}Back to NMD {{ year }}{% endblocktrans %}</a></p>
+
+    <h1>{% trans "Report and Pictures" %} — NMD {{ contest.year }}</h1>
+
+    {% if report_text %}
+        <div class="report-text">{{ report_text|linebreaks }}</div>
+    {% endif %}
+
+    {% if pictures %}
+        <h2>{% trans "Pictures" %}</h2>
+        <div class="picture-grid">
+            {% for picture in pictures %}
+                {% url 'portal:history_report_picture' year=contest.year idx=picture.idx as picture_url %}
+                <div class="picture-cell">
+                    <div class="picture-slot filled">
+                        <a href="{{ picture_url }}"><img src="{{ picture_url }}"
+                             alt="{% blocktrans with n=picture.idx %}Picture {{ n }}{% endblocktrans %}"></a>
+                    </div>
+                    {% if picture.caption %}
+                        <div class="picture-caption-display">{{ picture.caption }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

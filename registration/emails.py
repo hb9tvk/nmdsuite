@@ -33,6 +33,11 @@ def send_registration_confirmation(
         "generated_password": generated_password,
         "portal_url": portal_url,
         "reset_url": reset_url,
+        # The reset link goes to the account address, which an anonymous
+        # re-registration leaves alone — say so if it isn't this one.
+        "account_email_differs": (
+            participant.email.lower() != participant.user.email.lower()
+        ),
     }
 
     subject = render_to_string("registration/email/confirmation_subject.txt", context).strip()

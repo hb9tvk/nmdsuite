@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Station data" %} — NMD {{ contest.year }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'portal:history' year=contest.year %}">← {% blocktrans with year=contest.year %}Back to NMD {{ year }}{% endblocktrans %}</a></p>
+
+    <h1>{% trans "Station data" %} — NMD {{ contest.year }}</h1>
+
+    <dl class="kv">
+        {% if participant.watt %}
+            <dt>{% trans "Output power" %}</dt><dd>{{ participant.watt }} {% trans "Watt" %}</dd>
+        {% endif %}
+        {% for c in components %}
+            <dt>{{ c.label }}</dt><dd>{{ c.description }} ({{ c.weight_g }} g)</dd>
+        {% endfor %}
+        <dt>{% trans "Total station weight" %}</dt><dd><strong>{{ participant.total_weight_g }} g</strong></dd>
+    </dl>
+{% endblock %}

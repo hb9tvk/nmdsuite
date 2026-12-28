@@ -158,10 +158,10 @@
         <section class="admin-setup-new">
             <h2>{% trans "Setup new contest" %}</h2>
             <p class="hint">
-                {% trans "Archives the current contest and deactivates all non-staff accounts. Participants will need to re-register." %}
+                {% trans "Archives the current contest and opens registration for the new one. Participants keep their accounts but need to register again." %}
             </p>
             <form method="post" action="{% url 'admin_module:setup_new_contest' %}"
-                  onsubmit="return confirm('{% blocktrans %}This archives the current contest AND deactivates every participant account. Are you sure?{% endblocktrans %}');">
+                  onsubmit="return confirm('{% blocktrans %}This archives the current contest and opens registration for the new one. Are you sure?{% endblocktrans %}');">
                 {% csrf_token %}
                 <label>
                     {% trans "New contest year:" %}

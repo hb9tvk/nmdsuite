@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}NMD {{ contest.year }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'portal:dashboard' %}">← {% trans "Back to portal" %}</a></p>
+
+    <h1>{% blocktrans with year=contest.year date=contest.contest_date %}NMD {{ year }} — {{ date }}{% endblocktrans %}</h1>
+    <p class="hint">{% trans "This contest is over. Your data is shown read-only." %}</p>
+
+    {% include "portal/_registration_data.html" %}
+
+    {% if has_log or has_station or has_report %}
+        <h2>{% trans "Your entry" %}</h2>
+        <p class="actions">
+            {% if has_log %}
+                <a href="{% url 'portal:history_log' year=contest.year %}" class="btn">{% trans "Submitted log" %}</a>
+            {% endif %}
+            {% if has_station %}
+                <a href="{% url 'portal:history_station' year=contest.year %}" class="btn">{% trans "Station data" %}</a>
+            {% endif %}
+            {% if has_report %}
+                <a href="{% url 'portal:history_report' year=contest.year %}" class="btn">{% trans "Report and Pictures" %}</a>
+            {% endif %}
+        </p>
+    {% endif %}
+
+    {% if has_log or published %}
+        <h2>{% trans "Downloads and results" %}</h2>
+        <p class="actions">
+            {% if has_log %}
+                <a href="{% url 'portal:history_adif' year=contest.year %}" class="btn">{% trans "Download log (ADIF)" %}</a>
+            {% endif %}
+            {% if published %}
+                <a href="{% url 'portal:history_scoring' year=contest.year %}" class="btn">{% trans "View your scoring" %}</a>
+                <a href="{% url 'portal:history_ranking_pdf' year=contest.year %}" class="btn">{% trans "Ranking (PDF)" %}</a>
+                <a href="{% url 'portal:history_ranking_map' year=contest.year %}" class="btn">{% trans "Ranking map (PDF)" %}</a>
+            {% endif %}
+        </p>
+    {% endif %}
+{% endblock %}

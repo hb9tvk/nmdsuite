@@ -68,6 +68,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.active_contest",
                 "core.context_processors.user_roles",
+                "core.context_processors.past_contests",
             ],
         },
     },

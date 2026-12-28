@@ -12,7 +12,9 @@ Passwort:           {{ generated_password }}
 Bitte ändere das Passwort beim ersten Login oder bewahre es sicher auf.{% else %}
 
 Du hast bereits ein Konto im NMD-Portal. Bitte melde dich mit deinem bestehenden Passwort an.
-Falls du es vergessen hast, kannst du es hier zurücksetzen: {{ reset_url }}{% endif %}
+Falls du es vergessen hast, kannst du es hier zurücksetzen: {{ reset_url }}{% if account_email_differs %}
+Der Link zum Zurücksetzen geht an die in deinem Konto hinterlegte E-Mail-Adresse, nicht an diese hier.
+Hast du darauf keinen Zugriff mehr, melde dich bitte bei nmd@uska.ch.{% endif %}{% endif %}
 
 Bei Fragen: nmd@uska.ch
 
@@ -29,7 +31,9 @@ Mot de passe : {{ generated_password }}
 Veuillez changer ce mot de passe lors de votre première connexion ou le conserver en lieu sûr.{% else %}
 
 Vous avez déjà un compte dans le portail NMD. Connectez-vous avec votre mot de passe habituel,
-ou réinitialisez-le ici si vous l'avez oublié : {{ reset_url }}{% endif %}
+ou réinitialisez-le ici si vous l'avez oublié : {{ reset_url }}{% if account_email_differs %}
+Le lien de réinitialisation est envoyé à l'adresse e-mail enregistrée dans votre compte, et non à celle-ci.
+Si vous n'y avez plus accès, écrivez à nmd@uska.ch.{% endif %}{% endif %}
 
 Questions : nmd@uska.ch
 
@@ -46,7 +50,9 @@ Password:           {{ generated_password }}
 Per favore cambia la password al primo accesso o conservala in luogo sicuro.{% else %}
 
 Hai già un account nel portale NMD. Accedi con la tua password esistente,
-oppure reimpostala qui se l'hai dimenticata: {{ reset_url }}{% endif %}
+oppure reimpostala qui se l'hai dimenticata: {{ reset_url }}{% if account_email_differs %}
+Il link per reimpostarla viene inviato all'indirizzo e-mail registrato nel tuo account, non a questo.
+Se non vi hai più accesso, scrivi a nmd@uska.ch.{% endif %}{% endif %}
 
 Domande: nmd@uska.ch
 

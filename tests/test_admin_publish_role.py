@@ -165,9 +165,9 @@ def test_editor_reports_page_omits_text_only_participants(client, seeded_contest
 
 
 @pytest.mark.django_db
-def test_setup_new_contest_keeps_editors_active(seeded_contest):
-    """The annual reset deactivates participant accounts but preserves
-    staff, superusers, and Redaktion editors."""
+def test_setup_new_contest_keeps_accounts_active(seeded_contest):
+    """The annual reset leaves every account usable: editors persist across
+    seasons and participants keep access to their earlier data."""
     from admin_module.services import setup_new_contest
 
     editor = _editor()
@@ -178,5 +178,5 @@ def test_setup_new_contest_keeps_editors_active(seeded_contest):
 
     editor.refresh_from_db()
     plain.refresh_from_db()
-    assert editor.is_active is True    # editor persists across seasons
-    assert plain.is_active is False    # plain participant deactivated
+    assert editor.is_active is True
+    assert plain.is_active is True

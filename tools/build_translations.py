@@ -61,10 +61,10 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "Nulla da annullare da questo stato.",
     ),
     "Invalid year.": ("Ungültiges Jahr.", "Année non valide.", "Anno non valido."),
-    "Archived previous contests and deactivated participant accounts. NMD %(y)d seeded.": (
-        "Frühere Contests archiviert und Teilnehmerkonten deaktiviert. NMD %(y)d angelegt.",
-        "Contests précédents archivés et comptes participants désactivés. NMD %(y)d créé.",
-        "Contest precedenti archiviati e account partecipanti disattivati. NMD %(y)d creato.",
+    "Archived previous contests. NMD %(y)d seeded.": (
+        "Frühere Contests archiviert. NMD %(y)d angelegt.",
+        "Contests précédents archivés. NMD %(y)d créé.",
+        "Contest precedenti archiviati. NMD %(y)d creato.",
     ),
     "This callsign is already registered for the current contest.": (
         "Dieses Rufzeichen ist bereits für den aktuellen Contest angemeldet.",
@@ -686,15 +686,15 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
     ),
     "Revert to previous state": ("Zum vorherigen Zustand zurückkehren", "Revenir à l'état précédent", "Tornare allo stato precedente"),
     "Setup new contest": ("Neuen Contest einrichten", "Nouveau contest", "Nuovo contest"),
-    "Archives the current contest and deactivates all non-staff accounts. Participants will need to re-register.": (
-        "Archiviert den aktuellen Contest und deaktiviert alle Nicht-Staff-Konten. Teilnehmer müssen sich neu anmelden.",
-        "Archive le contest actuel et désactive tous les comptes non-staff. Les participants devront se réinscrire.",
-        "Archivia il contest attuale e disattiva tutti gli account non-staff. I partecipanti dovranno iscriversi nuovamente.",
+    "Archives the current contest and opens registration for the new one. Participants keep their accounts but need to register again.": (
+        "Archiviert den aktuellen Contest und öffnet die Anmeldung für den neuen. Die Teilnehmer behalten ihre Konten, müssen sich aber neu anmelden.",
+        "Archive le contest actuel et ouvre l'inscription au nouveau. Les participants gardent leur compte, mais doivent se réinscrire.",
+        "Archivia il contest attuale e apre le iscrizioni al nuovo. I partecipanti mantengono il loro account, ma devono iscriversi nuovamente.",
     ),
-    "This archives the current contest AND deactivates every participant account. Are you sure?": (
-        "Dies archiviert den aktuellen Contest UND deaktiviert alle Teilnehmerkonten. Bist du sicher?",
-        "Cela archive le contest actuel ET désactive chaque compte participant. Es-tu sûr ?",
-        "Questo archivia il contest attuale E disattiva ogni account partecipante. Sei sicuro?",
+    "This archives the current contest and opens registration for the new one. Are you sure?": (
+        "Dies archiviert den aktuellen Contest und öffnet die Anmeldung für den neuen. Bist du sicher?",
+        "Cela archive le contest actuel et ouvre l’inscription au nouveau. Es-tu sûr ?",
+        "Questo archivia il contest attuale e apre le iscrizioni al nuovo. Sei sicuro?",
     ),
     "Year:": ("Jahr:", "Année :", "Anno:"),
     "New contest year:": ("Jahr des neuen Contests:", "Année du nouveau contest :", "Anno del nuovo contest:"),
@@ -1120,7 +1120,25 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "\n                Tu n'es pas inscrit au NMD %(year)s.\n            ",
         "\n                Non sei iscritto al NMD %(year)s.\n            ",
     ),
-    "Register now": ("Jetzt anmelden", "S'inscrire maintenant", "Iscriviti ora"),
+    "Register for NMD %(year)s?": (
+        "Anmelden für den NMD %(year)s?",
+        "S'inscrire au NMD %(year)s ?",
+        "Iscriversi al NMD %(year)s?",
+    ),
+    "Your earlier contests": ("Deine früheren Contests", "Tes contests précédents", "I tuoi contest precedenti"),
+    "Back to NMD %(year)s": ("Zurück zum NMD %(year)s", "Retour au NMD %(year)s", "Torna al NMD %(year)s"),
+    "This contest is over. Your data is shown read-only.": (
+        "Dieser Contest ist abgeschlossen. Deine Daten können nur noch angesehen werden.",
+        "Ce contest est terminé. Tes données sont en lecture seule.",
+        "Questo contest è concluso. I tuoi dati sono in sola lettura.",
+    ),
+    "Your entry": ("Deine Teilnahme", "Ta participation", "La tua partecipazione"),
+    "Submitted log": ("Eingereichtes Log", "Journal soumis", "Log inviato"),
+    "The next NMD takes place on %(date)s. Registration will be possible from January %(year)s.": (
+        "Der nächste NMD findet am %(date)s statt. Eine Anmeldung ist ab Januar %(year)s möglich.",
+        "Le prochain NMD aura lieu le %(date)s. L'inscription sera possible à partir de janvier %(year)s.",
+        "Il prossimo NMD si terrà il %(date)s. L'iscrizione sarà possibile da gennaio %(year)s.",
+    ),
     "Registration is closed.": ("Anmeldung ist geschlossen.", "L'inscription est fermée.", "L'iscrizione è chiusa."),
     "\n                Registered for NMD %(year)s on %(date)s.\n            ": (
         "\n                Angemeldet für NMD %(year)s am %(date)s.\n            ",
@@ -1292,6 +1310,11 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "Angemeldete Stationen — NMD %(year)s",
         "Stations inscrites — NMD %(year)s",
         "Stazioni iscritte — NMD %(year)s",
+    ),
+    "The list of registered stations will be available here once registration opens in January %(next_year)s.": (
+        "Die Liste der angemeldeten Stationen wird nach Öffnung der Anmeldung im Januar %(next_year)s hier verfügbar sein.",
+        "La liste des stations inscrites sera disponible ici après l'ouverture des inscriptions en janvier %(next_year)s.",
+        "L'elenco delle stazioni iscritte sarà disponibile qui dopo l'apertura delle iscrizioni a gennaio %(next_year)s.",
     ),
     "There is no upcoming contest at the moment.": (
         "Im Moment ist kein Contest geplant.",
