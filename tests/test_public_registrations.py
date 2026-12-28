@@ -62,7 +62,7 @@ def test_public_registrations_sorted_by_callsign(client, seeded_contest):
 @pytest.mark.django_db
 def test_public_registrations_skips_published_archived_contests(client, seeded_contest):
     """Once a contest's results are published / archived, it's no longer
-    'upcoming'; the page should fall back to the no-contest message."""
+    'upcoming'; the page says when the next list will be available."""
     seeded_contest.state = Contest.State.PUBLISHED
     seeded_contest.results_published_at = timezone.now()
     seeded_contest.save(update_fields=["state", "results_published_at"])
@@ -70,13 +70,16 @@ def test_public_registrations_skips_published_archived_contests(client, seeded_c
 
     body = client.get("/ranking/registrations/").content.decode()
     assert "HB9A" not in body
-    # Generic "no upcoming contest" copy surfaces in any of the three locales.
-    assert (
-        "no upcoming contest" in body.lower()
-        or "kein contest" in body.lower()
-        or "aucun contest" in body.lower()
-        or "nessun contest" in body.lower()
-    )
+    next_year = seeded_contest.year + 1
+    assert f"once registration opens in January {next_year}." in body
+
+
+@pytest.mark.django_db
+def test_public_registrations_without_any_contest(client):
+    """An empty database has no year to derive, so the generic text stays."""
+    response = client.get("/ranking/registrations/")
+    assert response.status_code == 200
+    assert "no upcoming contest" in response.content.decode()
 
 
 @pytest.mark.django_db

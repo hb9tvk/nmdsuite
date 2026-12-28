@@ -1293,6 +1293,11 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "Stations inscrites — NMD %(year)s",
         "Stazioni iscritte — NMD %(year)s",
     ),
+    "The list of registered stations will be available here once registration opens in January %(next_year)s.": (
+        "Die Liste der angemeldeten Stationen wird nach Öffnung der Anmeldung im Januar %(next_year)s hier verfügbar sein.",
+        "La liste des stations inscrites sera disponible ici après l'ouverture des inscriptions en janvier %(next_year)s.",
+        "L'elenco delle stazioni iscritte sarà disponibile qui dopo l'apertura delle iscrizioni a gennaio %(next_year)s.",
+    ),
     "There is no upcoming contest at the moment.": (
         "Im Moment ist kein Contest geplant.",
         "Aucun contest n'est prévu pour le moment.",

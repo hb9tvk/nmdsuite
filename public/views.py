@@ -56,8 +56,8 @@ def registrations(request) -> HttpResponse:
     """Public list of stations currently registered for the next NMD.
 
     Anonymous, sorted by callsign. Active (non-cancelled) participants
-    only. Renders nothing useful when there's no upcoming contest —
-    just an info banner."""
+    only. Between seasons (latest contest published or archived) it
+    shows a note saying when the list will be available again."""
     contest = (
         Contest.objects
         .exclude(state__in=(Contest.State.PUBLISHED, Contest.State.ARCHIVED))
@@ -65,7 +65,12 @@ def registrations(request) -> HttpResponse:
         .first()
     )
     if contest is None:
-        return render(request, "public/registrations.html", {"contest": None})
+        latest = Contest.objects.order_by("-year").first()
+        return render(
+            request,
+            "public/registrations.html",
+            {"contest": None, "next_year": latest.year + 1 if latest else None},
+        )
 
     qs = (
         Participant.objects

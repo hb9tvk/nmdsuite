@@ -24,7 +24,9 @@
         {% endif %}
     </h1>
 
-    {% if not contest %}
+    {% if not contest and next_year %}
+        <p>{% blocktrans %}The list of registered stations will be available here once registration opens in January {{ next_year }}.{% endblocktrans %}</p>
+    {% elif not contest %}
         <p>{% trans "There is no upcoming contest at the moment." %}</p>
     {% else %}
         <p class="registrations-meta">
