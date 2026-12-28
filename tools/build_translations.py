@@ -1120,7 +1120,20 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "\n                Tu n'es pas inscrit au NMD %(year)s.\n            ",
         "\n                Non sei iscritto al NMD %(year)s.\n            ",
     ),
-    "Register now": ("Jetzt anmelden", "S'inscrire maintenant", "Iscriviti ora"),
+    "Register for NMD %(year)s?": (
+        "Anmelden für den NMD %(year)s?",
+        "S'inscrire au NMD %(year)s ?",
+        "Iscriversi al NMD %(year)s?",
+    ),
+    "Your earlier contests": ("Deine früheren Contests", "Tes contests précédents", "I tuoi contest precedenti"),
+    "Back to NMD %(year)s": ("Zurück zum NMD %(year)s", "Retour au NMD %(year)s", "Torna al NMD %(year)s"),
+    "This contest is over. Your data is shown read-only.": (
+        "Dieser Contest ist abgeschlossen. Deine Daten können nur noch angesehen werden.",
+        "Ce contest est terminé. Tes données sont en lecture seule.",
+        "Questo contest è concluso. I tuoi dati sono in sola lettura.",
+    ),
+    "Your entry": ("Deine Teilnahme", "Ta participation", "La tua partecipazione"),
+    "Submitted log": ("Eingereichtes Log", "Journal soumis", "Log inviato"),
     "The next NMD takes place on %(date)s. Registration will be possible from January %(year)s.": (
         "Der nächste NMD findet am %(date)s statt. Eine Anmeldung ist ab Januar %(year)s möglich.",
         "Le prochain NMD aura lieu le %(date)s. L'inscription sera possible à partir de janvier %(year)s.",

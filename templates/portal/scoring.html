@@ -4,7 +4,11 @@
 
 {% block content %}
     <p>
-        <a href="{% url 'portal:dashboard' %}">← {% trans "Back to portal" %}</a>
+        {% if is_history %}
+            <a href="{% url 'portal:history' year=contest.year %}">← {% blocktrans with year=contest.year %}Back to NMD {{ year }}{% endblocktrans %}</a>
+        {% else %}
+            <a href="{% url 'portal:dashboard' %}">← {% trans "Back to portal" %}</a>
+        {% endif %}
     </p>
 
     <h1>

@@ -26,7 +26,8 @@
             {% comment %}
                 Participants reach the registration form via the WP site
                 (iframed) and the brand link already covers "go home", so
-                the only nav entry left is the staff Administration link.
+                besides the staff / editor link only the operator's earlier
+                contests are listed.
             {% endcomment %}
             {% if user.is_staff %}
                 <nav>
@@ -37,6 +38,15 @@
                     <a href="{% url 'admin_module:publish_index' %}">{% trans "Editorial" %}</a>
                 </nav>
             {% endif %}
+            {% with years=past_contest_years %}
+                {% if years %}
+                    <nav class="past-contests" aria-label="{% trans 'Your earlier contests' %}">
+                        {% for year in years %}
+                            <a href="{% url 'portal:history' year=year %}">{{ year }}</a>
+                        {% endfor %}
+                    </nav>
+                {% endif %}
+            {% endwith %}
         {% endif %}
         <div class="topnav-right">
             {% include "_language_switcher.html" %}

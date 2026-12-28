@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
-from . import views
+from . import history_views, views
 from .forms import CallsignAuthenticationForm
 
 urlpatterns = [
@@ -25,6 +25,16 @@ urlpatterns = [
     path("ranking-map.pdf", views.ranking_map, name="ranking_map"),
     path("ranking.pdf", views.ranking_pdf, name="ranking_pdf"),
     path("log.adi", views.adif_download, name="adif_download"),
+    # Earlier contests, read-only.
+    path("year/<int:year>/", history_views.overview, name="history"),
+    path("year/<int:year>/log/", history_views.log, name="history_log"),
+    path("year/<int:year>/station/", history_views.station, name="history_station"),
+    path("year/<int:year>/report/", history_views.report, name="history_report"),
+    path("year/<int:year>/report/picture/<int:idx>/", history_views.report_picture, name="history_report_picture"),
+    path("year/<int:year>/scoring/", history_views.scoring, name="history_scoring"),
+    path("year/<int:year>/log.adi", history_views.adif, name="history_adif"),
+    path("year/<int:year>/ranking.pdf", history_views.ranking_pdf, name="history_ranking_pdf"),
+    path("year/<int:year>/ranking-map.pdf", history_views.ranking_map, name="history_ranking_map"),
     path(
         "login/",
         auth_views.LoginView.as_view(

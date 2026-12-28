@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Submitted log" %} — NMD {{ contest.year }}{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'portal:history' year=contest.year %}">← {% blocktrans with year=contest.year %}Back to NMD {{ year }}{% endblocktrans %}</a></p>
+
+    <h1>{% trans "Submitted log" %} — NMD {{ contest.year }}</h1>
+
+    {% include "portal/_qso_app.html" with locked=True %}
+{% endblock %}

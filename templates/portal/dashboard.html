@@ -16,7 +16,7 @@
             {% endblocktrans %}
         </p>
         {% if registration_open %}
-            <p><a href="{% url 'registration:index' %}">{% trans "Register now" %}</a></p>
+            <p><a href="{% url 'registration:index' %}">{% blocktrans with year=contest.year %}Register for NMD {{ year }}?{% endblocktrans %}</a></p>
         {% elif next_contest_date %}
             <p>{{ next_contest_msg }}</p>
         {% else %}
@@ -41,30 +41,7 @@
             </div>
         {% endif %}
 
-        <h2>{% trans "Registration data" %}</h2>
-        <dl class="kv">
-            <dt>{% trans "Callsign" %}</dt><dd>{{ participant.callsign }}</dd>
-            <dt>{% trans "First name" %}</dt><dd>{{ participant.first_name }}</dd>
-            <dt>{% trans "Email" %}</dt><dd>{{ participant.email }}</dd>
-            <dt>{% trans "Station type" %}</dt>
-            <dd>
-                {% if participant.multi_op %}
-                    {% trans "Multi-operator station" %} ({{ participant.station_chief }})
-                {% else %}
-                    {% trans "Single-operator station" %}
-                {% endif %}
-            </dd>
-            <dt>{% trans "Location name" %}</dt><dd>{{ participant.location_text }}</dd>
-            <dt>{% trans "Canton" %}</dt><dd>{{ participant.canton }}</dd>
-            <dt>{% trans "Altitude" %}</dt><dd>{{ participant.altitude_m }} m</dd>
-            <dt>{% trans "Coordinates (CH1903)" %}</dt>
-            <dd>{{ participant.ch1903_e }}/{{ participant.ch1903_n }}</dd>
-            <dt>{% trans "Operating modes" %}</dt>
-            <dd>{% if participant.operating_modes == 3 %}{% trans "CW + SSB" %}{% elif participant.operating_modes == 1 %}CW{% elif participant.operating_modes == 2 %}SSB{% endif %}</dd>
-            {% if participant.remarks %}
-                <dt>{% trans "Remarks" %}</dt><dd>{{ participant.remarks }}</dd>
-            {% endif %}
-        </dl>
+        {% include "portal/_registration_data.html" %}
 
         <h2>{% trans "Edit" %}</h2>
         <p class="actions">

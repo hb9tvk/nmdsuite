@@ -36,6 +36,7 @@ body {
 .topnav a:hover, .topnav .link-button:hover { background: rgba(255,255,255,0.15); }
 .topnav .brand { font-weight: 700; font-size: 1.1rem; }
 .topnav nav { display: flex; gap: 0.25rem; }
+.topnav nav.past-contests { flex-wrap: wrap; }
 .topnav-right { margin-left: auto; display: flex; align-items: center; gap: 0.75rem; }
 .topnav-right .callsign { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .lang-switcher select {
