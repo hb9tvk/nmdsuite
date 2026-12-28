@@ -39,7 +39,11 @@ def index(request):
             payload = dict(form.cleaned_data)
             payload["operating_modes"] = form.operating_modes_value()
             try:
-                outcome = register_participant(contest=contest, form_data=payload)
+                outcome = register_participant(
+                    contest=contest,
+                    form_data=payload,
+                    actor=request.user if request.user.is_authenticated else None,
+                )
             except IntegrityError:
                 messages.error(
                     request,

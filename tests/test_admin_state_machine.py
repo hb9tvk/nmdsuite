@@ -259,10 +259,9 @@ def test_publish_results_notifies_active_participants(seeded_contest, settings):
 
 
 @pytest.mark.django_db
-def test_setup_new_contest_archives_and_deactivates(seeded_contest):
+def test_setup_new_contest_archives_and_keeps_accounts(seeded_contest):
     staff = _make_staff_user()
     p1 = _make_participant(seeded_contest, username="A1", callsign="A1/P")
-    # Superuser should NOT be deactivated.
     super_user = User.objects.create_superuser(username="ADMIN", password="x", email="admin@x.org")
 
     new_contest = services.setup_new_contest(year=2027, actor=staff)
@@ -273,9 +272,9 @@ def test_setup_new_contest_archives_and_deactivates(seeded_contest):
     assert new_contest.year == 2027
     assert new_contest.state == Contest.State.REGISTRATION_OPEN
 
-    # Non-staff non-super participant: deactivated.
+    # Participants can still log in to reach their earlier data.
     p1.user.refresh_from_db()
-    assert p1.user.is_active is False
+    assert p1.user.is_active is True
     # Staff and super: untouched.
     staff.refresh_from_db()
     assert staff.is_active is True
@@ -285,7 +284,6 @@ def test_setup_new_contest_archives_and_deactivates(seeded_contest):
     audit = AuditLog.objects.filter(action="contest.setup_new").first()
     assert audit is not None
     assert audit.payload["archived_contests"] >= 1
-    assert audit.payload["deactivated_users"] == 1  # just p1
 
 
 @pytest.mark.django_db

@@ -160,13 +160,35 @@ def test_returning_participant_keeps_password(client, seeded_contest):
 
     existing.refresh_from_db()
     assert existing.check_password("prior-password-123"), "Returning operator's password must not change"
-    assert existing.email == "peter@example.org", "Contact details should be refreshed"
+    assert existing.email == "old@example.org", "Anonymous form must not redirect password resets"
+    # Contest mail still goes to the address given for this year.
+    assert Participant.objects.get(user=existing).email == "peter@example.org"
+    assert mail.outbox[-1].to == ["peter@example.org"]
 
     body = mail.outbox[-1].body
     # Password block must NOT appear when account already existed.
     assert "Passwort:" not in body
-    # Reset link should be present instead.
+    # Reset link should be present instead, with a note on where it is sent —
+    # without revealing the account address to whoever filled in the form.
     assert "/submission/password-reset/" in body
+    assert "in deinem Konto hinterlegte E-Mail-Adresse" in body
+    assert "old@example.org" not in body
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("who,updated", [("self", True), ("other", False), ("staff", True)])
+def test_account_email_follows_only_trusted_registrations(client, seeded_contest, who, updated):
+    existing = User.objects.create_user(username="HB9TVK", email="old@example.org", password="x")
+    other = User.objects.create_user(username="HB9XYZ", email="xyz@example.org", password="x")
+    staff = User.objects.create_user(username="STAFF", email="s@example.org", password="x", is_staff=True)
+    client.force_login({"self": existing, "other": other, "staff": staff}[who])
+    client.post("/anmeldung/", VALID_FORM)
+
+    assert Participant.objects.filter(user=existing, contest=seeded_contest).exists()
+    existing.refresh_from_db()
+    assert existing.email == ("peter@example.org" if updated else "old@example.org")
+    note = "in deinem Konto hinterlegte E-Mail-Adresse"
+    assert (note in mail.outbox[-1].body) is not updated
 
 
 @pytest.mark.django_db

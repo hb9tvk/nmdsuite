@@ -8,8 +8,7 @@ tools opt in explicitly via :func:`core.roles.is_editor`.
 
 The group is created by a data migration (``core/migrations/0014_*``); a
 superuser adds/removes members from it in the Django admin. Membership
-survives the annual ``setup_new_contest`` reset (which only deactivates
-plain participant accounts).
+survives the annual ``setup_new_contest`` reset.
 """
 from __future__ import annotations
 

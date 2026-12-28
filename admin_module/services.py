@@ -39,23 +39,17 @@ Notes:
   ``auto_submitted`` flag lets the matching reverse un-submit *exactly*
   those rows (and not legitimate operator submissions made earlier).
 - ``setup_new_contest`` is forward-only. Reversing it would require
-  remembering which contests were archived and which users were
-  deactivated, and reactivating the wrong user is a security risk —
-  if an admin makes this mistake they should reactivate accounts /
-  unarchive contests manually via Django admin.
+  remembering which contests were archived — if an admin makes this
+  mistake they should unarchive contests manually via Django admin.
 """
 from __future__ import annotations
 
-from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.db import transaction
 from django.utils import timezone
 
 from core.audit import audit
 from core.models import Contest, Participant
-from core.roles import REDAKTION_GROUP
-
-User = get_user_model()
 
 
 class TransitionError(ValueError):
@@ -230,8 +224,11 @@ def revert_publish_results(contest: Contest, *, actor) -> None:
 
 @transaction.atomic
 def setup_new_contest(*, year: int, actor) -> Contest:
-    """Archive existing contests, deactivate non-staff accounts, and
-    seed a new contest row for ``year``.
+    """Archive existing contests and seed a new contest row for ``year``.
+
+    Participant accounts stay active: without a registration for the new
+    contest there is nothing they can edit, and operators need to log in
+    to reach their data from earlier years.
 
     Raises :class:`TransitionError` if a contest already exists for
     ``year`` (use ``seed_contest --year YYYY --force`` to overwrite
@@ -245,15 +242,6 @@ def setup_new_contest(*, year: int, actor) -> Contest:
     archived = Contest.objects.exclude(state=Contest.State.ARCHIVED).update(
         state=Contest.State.ARCHIVED,
     )
-    # Deactivate participant accounts for the new season, but keep staff,
-    # superusers, and Redaktion (club-magazine) editors — those roles
-    # persist across contests. See core.roles.
-    deactivated = (
-        User.objects
-        .filter(is_staff=False, is_superuser=False, is_active=True)
-        .exclude(groups__name=REDAKTION_GROUP)
-        .update(is_active=False)
-    )
 
     call_command("seed_contest", "--year", str(year))
     new_contest = Contest.objects.get(year=year)
@@ -263,7 +251,6 @@ def setup_new_contest(*, year: int, actor) -> Contest:
         target=str(year), contest=new_contest,
         payload={
             "archived_contests": archived,
-            "deactivated_users": deactivated,
         },
     )
     return new_contest

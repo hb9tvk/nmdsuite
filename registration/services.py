@@ -2,7 +2,9 @@
 
 Handles account creation and the registration-vs-existing-account logic
 described in the project's account-lifecycle decision: persistent accounts
-across years, password unchanged on re-registration.
+across years, password unchanged on re-registration. The public form does
+not prove who is filling it in, so it never changes an existing account's
+email either — that address receives the password-reset link.
 """
 from __future__ import annotations
 
@@ -69,11 +71,14 @@ def register_participant(
         )
         user_was_created = True
     else:
-        # Returning operator. Per project policy: do not reset their password,
-        # but refresh the contact details so they get this year's emails.
-        if user.email != form_data["email"]:
+        # Returning operator. Per project policy: do not reset their password.
+        # Contest mail goes to ``Participant.email``, so the address typed
+        # here always takes effect for this year. The *account* details only
+        # follow when the operator is logged in or staff registers on their
+        # behalf: otherwise anyone could enter a foreign callsign with their
+        # own address and take the account over via password reset.
+        if actor is not None and (actor == user or actor.is_staff):
             user.email = form_data["email"]
-        if user.first_name != form_data["first_name"]:
             user.first_name = form_data["first_name"]
         if not user.is_active:
             user.is_active = True

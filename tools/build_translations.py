@@ -61,10 +61,10 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "Nulla da annullare da questo stato.",
     ),
     "Invalid year.": ("Ungültiges Jahr.", "Année non valide.", "Anno non valido."),
-    "Archived previous contests and deactivated participant accounts. NMD %(y)d seeded.": (
-        "Frühere Contests archiviert und Teilnehmerkonten deaktiviert. NMD %(y)d angelegt.",
-        "Contests précédents archivés et comptes participants désactivés. NMD %(y)d créé.",
-        "Contest precedenti archiviati e account partecipanti disattivati. NMD %(y)d creato.",
+    "Archived previous contests. NMD %(y)d seeded.": (
+        "Frühere Contests archiviert. NMD %(y)d angelegt.",
+        "Contests précédents archivés. NMD %(y)d créé.",
+        "Contest precedenti archiviati. NMD %(y)d creato.",
     ),
     "This callsign is already registered for the current contest.": (
         "Dieses Rufzeichen ist bereits für den aktuellen Contest angemeldet.",
@@ -686,15 +686,15 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
     ),
     "Revert to previous state": ("Zum vorherigen Zustand zurückkehren", "Revenir à l'état précédent", "Tornare allo stato precedente"),
     "Setup new contest": ("Neuen Contest einrichten", "Nouveau contest", "Nuovo contest"),
-    "Archives the current contest and deactivates all non-staff accounts. Participants will need to re-register.": (
-        "Archiviert den aktuellen Contest und deaktiviert alle Nicht-Staff-Konten. Teilnehmer müssen sich neu anmelden.",
-        "Archive le contest actuel et désactive tous les comptes non-staff. Les participants devront se réinscrire.",
-        "Archivia il contest attuale e disattiva tutti gli account non-staff. I partecipanti dovranno iscriversi nuovamente.",
+    "Archives the current contest and opens registration for the new one. Participants keep their accounts but need to register again.": (
+        "Archiviert den aktuellen Contest und öffnet die Anmeldung für den neuen. Die Teilnehmer behalten ihre Konten, müssen sich aber neu anmelden.",
+        "Archive le contest actuel et ouvre l'inscription au nouveau. Les participants gardent leur compte, mais doivent se réinscrire.",
+        "Archivia il contest attuale e apre le iscrizioni al nuovo. I partecipanti mantengono il loro account, ma devono iscriversi nuovamente.",
     ),
-    "This archives the current contest AND deactivates every participant account. Are you sure?": (
-        "Dies archiviert den aktuellen Contest UND deaktiviert alle Teilnehmerkonten. Bist du sicher?",
-        "Cela archive le contest actuel ET désactive chaque compte participant. Es-tu sûr ?",
-        "Questo archivia il contest attuale E disattiva ogni account partecipante. Sei sicuro?",
+    "This archives the current contest and opens registration for the new one. Are you sure?": (
+        "Dies archiviert den aktuellen Contest und öffnet die Anmeldung für den neuen. Bist du sicher?",
+        "Cela archive le contest actuel et ouvre l’inscription au nouveau. Es-tu sûr ?",
+        "Questo archivia il contest attuale e apre le iscrizioni al nuovo. Sei sicuro?",
     ),
     "Year:": ("Jahr:", "Année :", "Anno:"),
     "New contest year:": ("Jahr des neuen Contests:", "Année du nouveau contest :", "Anno del nuovo contest:"),
