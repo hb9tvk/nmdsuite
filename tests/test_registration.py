@@ -184,6 +184,12 @@ def test_registration_closed_state_blocks_new_signups(client, seeded_contest):
     response = client.get("/anmeldung/")
     assert response.status_code == 200
     assert b"closed" in response.content.lower() or b"geschlossen" in response.content.lower()
+    # Points at the following year's edition, derived from the contest year.
+    next_year = seeded_contest.year + 1
+    assert (
+        f"Registration for NMD {next_year} will be possible again from January {next_year}."
+        in response.content.decode()
+    )
 
     response = client.post("/anmeldung/", VALID_FORM)
     assert User.objects.filter(username="HB9TVK").count() == 0

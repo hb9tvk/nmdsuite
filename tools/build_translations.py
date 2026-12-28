@@ -1404,6 +1404,11 @@ TRANSLATIONS: dict[str, tuple[str, str, str]] = {
         "Les participants déjà inscrits peuvent toujours mettre à jour leurs données via le portail participant.",
         "I partecipanti già iscritti possono ancora aggiornare i loro dati tramite il portale partecipanti.",
     ),
+    "Registration for NMD %(next_year)s will be possible again from January %(next_year)s.": (
+        "Eine Anmeldung zum NMD %(next_year)s ist ab Januar %(next_year)s wieder möglich.",
+        "L'inscription au NMD %(next_year)s sera à nouveau possible à partir de janvier %(next_year)s.",
+        "L'iscrizione al NMD %(next_year)s sarà nuovamente possibile da gennaio %(next_year)s.",
+    ),
     "NMD %(year)s — Registration confirmation": (
         "NMD %(year)s — Anmeldebestätigung",
         "NMD %(year)s — Confirmation d'inscription",
